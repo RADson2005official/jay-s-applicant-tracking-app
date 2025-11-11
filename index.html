@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay's Internship Success Hub - AI/Research Opportunities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sage: #9CAF88;
+            --charcoal: #2D3436;
+            --cream: #F8F9FA;
+            --accent: #74B9FF;
+            --success: #00B894;
+            --warning: #FDCB6E;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--accent) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage), var(--accent));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--success), var(--accent));
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent); }
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.2s; }
+        .stagger-2 { animation-delay: 0.4s; }
+        .stagger-3 { animation-delay: 0.6s; }
+        .stagger-4 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-sage to-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-charcoal">Jay's Success Hub</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-charcoal font-medium">Home</a>
+                    <a href="strategy.html" class="nav-link text-charcoal font-medium">Strategy</a>
+                    <a href="opportunities.html" class="nav-link text-charcoal font-medium">Opportunities</a>
+                    <a href="tracker.html" class="nav-link text-charcoal font-medium">Tracker</a>
+                    <a href="resources.html" class="nav-link text-charcoal font-medium">Resources</a>
+                </div>
+                <button class="md:hidden p-2">
+                    <i class="fas fa-bars text-charcoal"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl lg:text-7xl font-black text-white leading-tight fade-in">
+                            Land Your Dream
+                            <span class="block text-yellow-300">AI Internship</span>
+                        </h1>
+                        <p class="text-xl text-white/90 fade-in stagger-1">
+                            Comprehensive strategy, tools, and resources to secure AI/Research internships in 2024-2025
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 fade-in stagger-2">
+                        <button class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-lg">
+                            <i class="fas fa-play mr-2"></i>
+                            Start Your Journey
+                        </button>
+                        <button class="glass-card px-8 py-4 rounded-xl text-charcoal font-semibold text-lg">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            View Progress
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6 pt-8 fade-in stagger-3">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">100+</div>
+                            <div class="text-white/80">Opportunities</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">5</div>
+                            <div class="text-white/80">Strategies</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">24/7</div>
+                            <div class="text-white/80">Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative fade-in stagger-4">
+                    <div class="floating-element">
+                        <div class="glass-card p-8 rounded-2xl">
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div class="text-lg font-semibold text-charcoal">Application Progress</div>
+                                    <div class="text-2xl font-bold text-success">78%</div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                            <span>Resume Optimization</span>
+                                            <span>100%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="progress-bar w-full"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                            <span>Portfolio Development</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="progress-bar w-4/5"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                            <span>Networking</span>
+                                            <span>60%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="progress-bar w-3/5"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-charcoal mb-6">
+                    Your Complete Internship Success System
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Everything you need to land that AI/Research internship, from strategy to execution
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-sage to-accent rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">AI Strategy Guide</h3>
+                    <p class="text-gray-600 mb-6">
+                        Proven strategies specifically tailored for AI/ML and research internships. Learn what recruiters really look for.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Explore Strategy <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-warning to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Opportunity Finder</h3>
+                    <p class="text-gray-600 mb-6">
+                        Curated list of 100+ active AI/Research internships with application deadlines and requirements.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Find Opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-success to-teal-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clipboard-list text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Application Tracker</h3>
+                    <p class="text-gray-600 mb-6">
+                        Keep track of all your applications, deadlines, and follow-ups in one organized dashboard.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Start Tracking <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-file-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Resume Templates</h3>
+                    <p class="text-gray-600 mb-6">
+                        ATS-optimized resume templates and cover letter generators specifically for AI/ML roles.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Get Templates <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Networking Tools</h3>
+                    <p class="text-gray-600 mb-6">
+                        Email templates, LinkedIn outreach scripts, and networking strategies that actually work.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Network Better <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="feature-card glass-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Interview Prep</h3>
+                    <p class="text-gray-600 mb-6">
+                        Technical interview questions, behavioral prep, and mock interview scheduling for AI roles.
+                    </p>
+                    <button class="text-accent font-semibold hover:text-sage transition-colors">
+                        Prepare Now <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-charcoal mb-4">Quick Actions</h2>
+                <p class="text-xl text-gray-600">Get started with these essential tools</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <button class="glass-card p-6 rounded-xl text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-sage rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-upload text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-charcoal mb-2">Upload Resume</h3>
+                    <p class="text-sm text-gray-600">Optimize your resume for ATS</p>
+                </button>
+
+                <button class="glass-card p-6 rounded-xl text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-briefcase text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-charcoal mb-2">Find Jobs</h3>
+                    <p class="text-sm text-gray-600">Browse AI/ML opportunities</p>
+                </button>
+
+                <button class="glass-card p-6 rounded-xl text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-warning rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-charcoal mb-2">Track Progress</h3>
+                    <p class="text-sm text-gray-600">Monitor applications</p>
+                </button>
+
+                <button class="glass-card p-6 rounded-xl text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-success rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-charcoal mb-2">Send Emails</h3>
+                    <p class="text-sm text-gray-600">Cold outreach templates</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-charcoal mb-6">Success Stories</h2>
+                <p class="text-xl text-gray-600">Students who landed their dream AI internships</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-sage to-accent rounded-full flex items-center justify-center text-white font-bold">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-charcoal">Ankit Sharma</div>
+                            <div class="text-sm text-gray-600">Google AI Intern</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "The networking strategies and resume templates helped me stand out. Got 3 offers from top tech companies!"
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-warning to-orange-500 rounded-full flex items-center justify-center text-white font-bold">
+                            P
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-charcoal">Priya Patel</div>
+                            <div class="text-sm text-gray-600">Microsoft Research</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "The interview prep section was a game-changer. Knew exactly what to expect and how to prepare."
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-success to-teal-500 rounded-full flex items-center justify-center text-white font-bold">
+                            R
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-charcoal">Rohan Kumar</div>
+                            <div class="text-sm text-gray-600">OpenAI Research</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "The cold email templates got me responses from professors I'd never have reached otherwise."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-br from-sage to-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold">Jay's Success Hub</span>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    Your comprehensive guide to landing AI/Research internships
+                </p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Jay's Internship Success Hub. Built with ❤️ for AI enthusiasts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Animate progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-bar');
+                    progressBars.forEach(bar => {
+                        bar.style.width = bar.style.width || '0%';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add click handlers for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent.includes('Strategy')) {
+                    window.location.href = 'strategy.html';
+                } else if (this.textContent.includes('Opportunities')) {
+                    window.location.href = 'opportunities.html';
+                } else if (this.textContent.includes('Tracker')) {
+                    window.location.href = 'tracker.html';
+                } else if (this.textContent.includes('Resources')) {
+                    window.location.href = 'resources.html';
+                } else if (this.textContent.includes('Start Your Journey')) {
+                    window.location.href = 'strategy.html';
+                } else if (this.textContent.includes('View Progress')) {
+                    window.location.href = 'tracker.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

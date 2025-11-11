@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources & Templates - Jay's Success Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sage: #9CAF88;
+            --charcoal: #2D3436;
+            --cream: #F8F9FA;
+            --accent: #74B9FF;
+            --success: #00B894;
+            --warning: #FDCB6E;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .resource-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage), var(--accent));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .template-preview {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .template-preview:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            color: #f8f8f2;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--sage), var(--accent));
+            color: white;
+        }
+        
+        .tab-button:not(.active) {
+            background: white;
+            color: var(--charcoal);
+        }
+        
+        .tab-button:not(.active):hover {
+            background: rgba(116, 185, 255, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-sage to-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-charcoal">Jay's Success Hub</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-charcoal font-medium hover:text-accent transition-colors">Home</a>
+                    <a href="strategy.html" class="text-charcoal font-medium hover:text-accent transition-colors">Strategy</a>
+                    <a href="opportunities.html" class="text-charcoal font-medium hover:text-accent transition-colors">Opportunities</a>
+                    <a href="tracker.html" class="text-charcoal font-medium hover:text-accent transition-colors">Tracker</a>
+                    <a href="resources.html" class="text-accent font-medium">Resources</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-sage/20 to-accent/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h1 class="text-5xl lg:text-6xl font-black text-charcoal mb-6">
+                    Resources &
+                    <span class="text-accent">Templates</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Professional templates, email scripts, and tools to accelerate your internship application process
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="tab-button active" data-tab="resume">Resume Templates</button>
+                <button class="tab-button" data-tab="email">Email Templates</button>
+                <button class="tab-button" data-tab="interview">Interview Prep</button>
+                <button class="tab-button" data-tab="portfolio">Portfolio Examples</button>
+                <button class="tab-button" data-tab="tools">Useful Tools</button>
+            </div>
+
+            <!-- Resume Templates Tab -->
+            <div id="resume" class="tab-content active">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-charcoal mb-4">ATS-Optimized Resume Templates</h2>
+                    <p class="text-xl text-gray-600">Professional resume templates designed to pass Applicant Tracking Systems</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-file-alt text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">AI/ML Resume Template</div>
+                                <div class="text-sm text-gray-500">Optimized for tech roles</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Technical Resume Template</h3>
+                        <p class="text-gray-600 mb-6">
+                            Perfect for AI/ML internships with emphasis on technical skills, projects, and quantifiable achievements.
+                        </p>
+                        <div class="flex space-x-3">
+                            <button class="btn-primary flex-1 py-3 rounded-xl text-white font-semibold">
+                                <i class="fas fa-download mr-2"></i>
+                                Download
+                            </button>
+                            <button class="flex-1 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50">
+                                <i class="fas fa-eye mr-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-graduation-cap text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">Research Resume Template</div>
+                                <div class="text-sm text-gray-500">Academic-focused design</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Research Resume Template</h3>
+                        <p class="text-gray-600 mb-6">
+                            Ideal for research internships with focus on publications, academic achievements, and research experience.
+                        </p>
+                        <div class="flex space-x-3">
+                            <button class="btn-primary flex-1 py-3 rounded-xl text-white font-semibold">
+                                <i class="fas fa-download mr-2"></i>
+                                Download
+                            </button>
+                            <button class="flex-1 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50">
+                                <i class="fas fa-eye mr-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-code text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">Portfolio Resume Template</div>
+                                <div class="text-sm text-gray-500">Project-focused layout</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Portfolio Resume Template</h3>
+                        <p class="text-gray-600 mb-6">
+                            Showcase your projects prominently with this template designed for developers and engineers.
+                        </p>
+                        <div class="flex space-x-3">
+                            <button class="btn-primary flex-1 py-3 rounded-xl text-white font-semibold">
+                                <i class="fas fa-download mr-2"></i>
+                                Download
+                            </button>
+                            <button class="flex-1 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50">
+                                <i class="fas fa-eye mr-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-charcoal mb-6">Resume Optimization Tips</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-charcoal mb-4">Do's</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Use keywords from job descriptions</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Quantify achievements with metrics</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Include relevant technical skills</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Keep it to 1 page maximum</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Use action verbs (developed, implemented, etc.)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-charcoal mb-4">Don'ts</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-times text-red-500 mr-2"></i>Use graphics or complex formatting</li>
+                                <li class="flex items-center"><i class="fas fa-times text-red-500 mr-2"></i>Include irrelevant work experience</li>
+                                <li class="flex items-center"><i class="fas fa-times text-red-500 mr-2"></i>Use generic objectives</li>
+                                <li class="flex items-center"><i class="fas fa-times text-red-500 mr-2"></i>Forget to proofread</li>
+                                <li class="flex items-center"><i class="fas fa-times text-red-500 mr-2"></i>Submit without customizing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Templates Tab -->
+            <div id="email" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-charcoal mb-4">Professional Email Templates</h2>
+                    <p class="text-xl text-gray-600">Ready-to-use email templates for networking and applications</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-charcoal mb-4">Cold Email to Professor</h3>
+                        <p class="text-gray-600 mb-6">
+                            Template for reaching out to professors for research opportunities.
+                        </p>
+                        <div class="code-block mb-6">
+Subject: Research Opportunity Inquiry - [Your Name]
+
+Dear Professor [Name],
+
+I am [Your Name], a [Year] student majoring in [Major] at [University]. 
+I have been following your research on [Specific Topic] and am particularly 
+interested in your recent paper on [Paper Title].
+
+I am reaching out to inquire about potential research opportunities 
+in your lab. I have experience in [Relevant Skills] and have worked 
+on [Brief Project Description].
+
+I have attached my resume and would be grateful for the opportunity 
+to discuss how I can contribute to your research team.
+
+Thank you for your time and consideration.
+
+Best regards,
+[Your Name]
+[Contact Information]
+                        </div>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-copy mr-2"></i>
+                            Copy Template
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-charcoal mb-4">LinkedIn Connection Request</h3>
+                        <p class="text-gray-600 mb-6">
+                            Professional template for connecting with industry professionals.
+                        </p>
+                        <div class="code-block mb-6">
+Hi [Name],
+
+I hope this message finds you well. I'm [Your Name], 
+a [Year] student at [University] studying [Major] with 
+a focus on AI/ML.
+
+I came across your profile and was impressed by your work 
+at [Company] on [Specific Project/Area]. As someone aspiring 
+to work in [Field], I would love to connect and learn from 
+your experience.
+
+I understand you're busy, but if you have 15 minutes for a 
+quick chat about your career journey, I would be extremely grateful.
+
+Best regards,
+[Your Name]
+                        </div>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-copy mr-2"></i>
+                            Copy Template
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-charcoal mb-4">Follow-up Email</h3>
+                        <p class="text-gray-600 mb-6">
+                            Template for following up on applications or interviews.
+                        </p>
+                        <div class="code-block mb-6">
+Subject: Following up on [Position] Application
+
+Dear [Hiring Manager Name],
+
+I hope this email finds you well. I wanted to follow up on my 
+application for the [Position] role at [Company] that I submitted 
+on [Date].
+
+I remain very excited about the opportunity to contribute to 
+[Specific Team/Project] and believe my skills in [Relevant Skills] 
+make me a strong candidate.
+
+I would appreciate any updates on the hiring process timeline. 
+Please let me know if you need any additional information from me.
+
+Thank you for your time and consideration.
+
+Best regards,
+[Your Name]
+                        </div>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-copy mr-2"></i>
+                            Copy Template
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-charcoal mb-4">Thank You Email</h3>
+                        <p class="text-gray-600 mb-6">
+                            Template for post-interview thank you messages.
+                        </p>
+                        <div class="code-block mb-6">
+Subject: Thank you for the interview - [Your Name]
+
+Dear [Interviewer Name],
+
+Thank you for taking the time to speak with me today about 
+the [Position] role at [Company]. I enjoyed our conversation 
+about [Specific Topic Discussed].
+
+Our discussion reinforced my enthusiasm for this opportunity 
+and the [Specific Project/Team]. I was particularly excited 
+to learn about [Specific Detail].
+
+I look forward to hearing about the next steps in the process. 
+Please don't hesitate to reach out if you need any additional 
+information from me.
+
+Best regards,
+[Your Name]
+                        </div>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-copy mr-2"></i>
+                            Copy Template
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Prep Tab -->
+            <div id="interview" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-charcoal mb-4">Interview Preparation</h2>
+                    <p class="text-xl text-gray-600">Common questions and preparation strategies for AI/ML interviews</p>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-charcoal mb-6">Technical Questions</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-semibold text-charcoal mb-4">Machine Learning</h4>
+                                <ul class="space-y-3 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Explain the difference between supervised and unsupervised learning</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>How do you handle overfitting in neural networks?</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>What are the assumptions of linear regression?</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Explain gradient descent and its variants</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal mb-4">Programming</h4>
+                                <ul class="space-y-3 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Implement a binary search algorithm</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Find the time complexity of this function</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>How would you optimize this code?</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Explain OOP principles with examples</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-charcoal mb-6">Behavioral Questions</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-semibold text-charcoal mb-4">Leadership & Teamwork</h4>
+                                <ul class="space-y-3 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Tell me about a time you led a team project</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>How do you handle conflicts in a team?</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Describe a challenging project you worked on</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal mb-4">Problem Solving</h4>
+                                <ul class="space-y-3 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>How do you approach a new problem?</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>Tell me about a time you failed and what you learned</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-question-circle text-accent mr-2 mt-1"></i>
+                                        <span>How do you stay updated with AI trends?</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-charcoal mb-6">Preparation Strategy</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-sage to-accent rounded-xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-book text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-charcoal mb-2">Study Fundamentals</h4>
+                                <p class="text-gray-600 text-sm">Review ML concepts, algorithms, and data structures</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-warning to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-code text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-charcoal mb-2">Practice Coding</h4>
+                                <p class="text-gray-600 text-sm">Solve problems on LeetCode, HackerRank, and Codeforces</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-success to-teal-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-charcoal mb-2">Mock Interviews</h4>
+                                <p class="text-gray-600 text-sm">Practice with peers or use platforms like Pramp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Examples Tab -->
+            <div id="portfolio" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-charcoal mb-4">Portfolio Examples</h2>
+                    <p class="text-xl text-gray-600">Inspiring portfolio designs and project showcases</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-brain text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">ML Project Portfolio</div>
+                                <div class="text-sm text-gray-500">Showcase ML projects</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Machine Learning Portfolio</h3>
+                        <p class="text-gray-600 mb-6">
+                            Template for showcasing machine learning projects with interactive demos and detailed explanations.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            View Example
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-eye text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">CV Project Portfolio</div>
+                                <div class="text-sm text-gray-500">Computer vision projects</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Computer Vision Portfolio</h3>
+                        <p class="text-gray-600 mb-6">
+                            Perfect for displaying computer vision projects with before/after comparisons and technical details.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            View Example
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="template-preview mb-6">
+                            <div class="text-center">
+                                <i class="fas fa-comments text-4xl text-gray-400 mb-4"></i>
+                                <div class="font-semibold text-gray-600">NLP Project Portfolio</div>
+                                <div class="text-sm text-gray-500">Natural language projects</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">NLP Portfolio</h3>
+                        <p class="text-gray-600 mb-6">
+                            Showcase natural language processing projects with interactive text analysis and demos.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            View Example
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-12 glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-charcoal mb-6">Portfolio Best Practices</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-charcoal mb-4">Essential Elements</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Clear project descriptions</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Technical details and methodology</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Interactive demos or visualizations</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>GitHub links and code samples</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Results and impact metrics</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-charcoal mb-4">Technical Implementation</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Responsive design for all devices</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Fast loading times and optimization</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Clean, well-documented code</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>SEO optimization for discoverability</li>
+                                <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i>Regular updates and maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div id="tools" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-charcoal mb-4">Useful Tools & Resources</h2>
+                    <p class="text-xl text-gray-600">Essential tools to support your internship journey</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sage to-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">LeetCode</h3>
+                        <p class="text-gray-600 mb-6">
+                            Practice coding problems for technical interviews. Focus on easy-medium problems for internships.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-warning to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Pramp</h3>
+                        <p class="text-gray-600 mb-6">
+                            Free peer-to-peer mock interviews for technical and behavioral preparation.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-success to-teal-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-file-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Overleaf</h3>
+                        <p class="text-gray-600 mb-6">
+                            Online LaTeX editor for creating professional resumes and academic documents.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fab fa-github text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">GitHub Pages</h3>
+                        <p class="text-gray-600 mb-6">
+                            Free hosting for your portfolio website directly from your GitHub repository.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Coursera</h3>
+                        <p class="text-gray-600 mb-6">
+                            Online courses from top universities to strengthen your AI/ML knowledge and skills.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+
+                    <div class="resource-card glass-card p-6 rounded-2xl">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal mb-3">Kaggle</h3>
+                        <p class="text-gray-600 mb-6">
+                            Participate in data science competitions and access datasets for portfolio projects.
+                        </p>
+                        <button class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Visit Website
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-br from-sage to-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold">Jay's Success Hub</span>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    Your comprehensive guide to landing AI/Research internships
+                </p>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Jay's Internship Success Hub. Built with ❤️ for AI enthusiasts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.dataset.tab;
+                
+                // Update active button
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update active content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === targetTab) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Copy to clipboard functionality
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            if (button.textContent.includes('Copy Template')) {
+                button.addEventListener('click', function() {
+                    const codeBlock = this.closest('.glass-card').querySelector('.code-block');
+                    const text = codeBlock.textContent;
+                    
+                    navigator.clipboard.writeText(text).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';
+                        this.style.background = 'linear-gradient(135deg, #00B894, #00CEC9)';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.background = '';
+                        }, 2000);
+                    });
+                });
+            }
+        });
+
+        // Download functionality
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            if (button.textContent.includes('Download')) {
+                button.addEventListener('click', function() {
+                    alert('Template downloaded! Check your downloads folder.');
+                });
+            }
+        });
+
+        // External link functionality
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            if (button.textContent.includes('Visit Website') || button.textContent.includes('View Example')) {
+                button.addEventListener('click', function() {
+                    const resourceName = this.closest('.resource-card').querySelector('h3').textContent;
+                    alert(`Opening ${resourceName} website... (This would open the actual website in a real application)`);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
